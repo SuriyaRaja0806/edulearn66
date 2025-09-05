@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en"> <!-- Fixed: Added html tag and lang attribute -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduLearn - Master Programming & DSA</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Monaco Editor -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.34.1/min/vs/loader.min.js"></script>
+</head>
+<body>
+    <!-- Animated Circle Counter Overlay -->
+    <div id="circle-counter-overlay" class="counter-overlay">
+        <div class="morphing-counter" id="morphing-counter">
+            <span id="counter-number">0</span>
+        </div>
+        <div id="final-message" class="final-message hidden">Ready to Learn!</div>
+    </div>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-logo">
+                <div class="logo-icon">🧠</div>
+                <div class="logo-text">EduLearn</div>
+            </div>
+            <div class="loading-spinner">
+                <div class="spinner-ring"></div>
+            </div>
+            <div class="loading-message">Preparing your learning environment...</div>
+        </div>
+    </div>
+
+    <!-- Landing Page -->
+    <div id="landing-page" class="landing-page">
+        <header class="landing-header">
+            <nav class="landing-nav">
+                <div class="nav-brand">
+                    <span class="brand-icon">🧠</span>
+                    <span>EduLearn</span>
+                </div>
+                <div class="nav-actions">
+                    <button class="nav-btn" id="btn-show-login">Sign In</button>
+                    <button class="nav-btn nav-btn-primary" id="btn-show-register">Get Started</button>
+                </div>
+            </nav>
+        </header>
+
+        <section class="hero-section">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-star"></i>
+                    <span>Master Programming & DSA</span>
+                </div>
+                <h1 class="hero-title">Learn. Practice. <span class="gradient-text">Excel.</span></h1>
+                <p class="hero-subtitle">Master programming concepts with AI-powered quizzes, practice DSA problems, and get personalized learning paths.</p>
+                <div class="hero-cta">
+                    <button class="cta-primary" id="btn-get-started">
+                        <i class="fas fa-rocket"></i>
+                        Start Learning
+                    </button>
+                    <button class="cta-secondary" id="btn-explore-topics">
+                        <i class="fas fa-code"></i>
+                        Explore Topics
+                    </button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="floating-card card-1">
+                    <div class="card-icon">📊</div>
+                    <div class="card-content">
+                        <h4>Track Progress</h4>
+                        <p>Monitor your learning journey</p>
+                    </div>
+                </div>
+                <div class="floating-card card-2">
+                    <div class="card-icon">🤖</div>
+                    <div class="card-content">
+                        <h4>AI-Powered</h4>
+                        <p>Personalized learning experience</p>
+                    </div>
+                </div>
+                <div class="floating-card card-3">
+                    <div class="card-icon">⚡</div>
+                    <div class="card-content">
+                        <h4>Fast Learning</h4>
+                        <p>Accelerate your growth</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Main Application -->
+    <div id="main-app" class="app-container hidden">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="header-brand">
+                    <span class="brand-icon">🧠</span>
+                    <span>EduLearn</span>
+                </div>
+                <div class="header-user">
+                    <div class="user-info">
+                        <span class="user-name" id="user-display-name">Learner</span>
+                        <span class="user-role">Student</span>
+                    </div>
+                    <div class="user-menu">
+                        <button class="menu-btn" id="btn-user-menu">
+                            <i class="fas fa-user"></i>
+                        </button>
+                        <div class="user-dropdown hidden" id="user-dropdown">
+                            <button class="dropdown-item" id="btn-profile">
+                                <i class="fas fa-user"></i>
+                                Profile
+                            </button>
+                            <button class="dropdown-item" id="btn-settings">
+                                <i class="fas fa-cog"></i>
+                                Settings
+                            </button>
+                            <button class="dropdown-item" id="btn-logout">
+                                <i class="fas fa-sign-out-alt"></i>
+                                Logout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="app-navigation">
+            <ul class="nav-menu">
+                <li><button class="nav-link active" data-page="dashboard">
+                    <i class="nav-icon fas fa-home"></i>
+                    <span>Dashboard</span>
+                </button></li>
+                <li><button class="nav-link" data-page="topics">
+                    <i class="nav-icon fas fa-book"></i>
+                    <span>Topics</span>
+                </button></li>
+                <li><button class="nav-link" data-page="practice">
+                    <i class="nav-icon fas fa-code"></i>
+                    <span>Practice</span>
+                </button></li>
+                <li><button class="nav-link" data-page="tutor">
+                    <i class="nav-icon fas fa-robot"></i>
+                    <span>AI Tutor</span>
+                </button></li>
+                <li><button class="nav-link" data-page="progress">
+                    <i class="nav-icon fas fa-chart-line"></i>
+                    <span>Progress</span>
+                </button></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="app-main">
+            <!-- Dashboard Page -->
+            <div id="dashboard-page" class="page-content">
+                <div class="page-header">
+                    <h1 class="page-title">Dashboard</h1>
+                    <p class="page-subtitle">Welcome back! Here's your learning overview.</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-number" id="quizzes-completed">0</div>
+                            <div class="stat-label">Quizzes Completed</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-number" id="average-accuracy">0%</div>
+                            <div class="stat-label">Average Accuracy</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-number" id="current-streak">0</div>
+                            <div class="stat-label">Current Streak</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-number" id="best-streak">0</div>
+                            <div class="stat-label">Best Streak</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3 class="card-title">Recent Activity</h3>
+                        </div>
+                        <div class="card-content">
+                            <div id="recent-activity" class="empty-state">
+                                <i class="fas fa-chart-bar"></i>
+                                <p>Complete your first quiz to see activity here!</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3 class="card-title">Topic Performance</h3>
+                        </div>
+                        <div class="card-content">
+                            <div id="topic-performance" class="empty-state">
+                                <i class="fas fa-book-open"></i>
+                                <p>Practice different topics to see your performance breakdown!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Daily Challenge Card -->
+                <div class="daily-challenge-section">
+                    <div id="daily-problem-card" class="daily-challenge-card">
+                        <!-- Daily problem will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Topics Page -->
+            <div id="topics-page" class="page-content hidden">
+                <div class="page-header">
+                    <h1 class="page-title">Topics</h1>
+                    <p class="page-subtitle">Choose a topic to start your learning journey.</p>
+                </div>
+                <div class="topics-grid" id="topics-grid">
+                    <!-- Topics will be loaded dynamically -->
+                </div>
+            </div>
+
+            <!-- Enhanced Practice Page -->
+            <div id="practice-page" class="page-content hidden">
+                <div class="practice-header">
+                    <div class="practice-hero">
+                        <h1 class="practice-title">DSA Practice Hub</h1>
+                        <p class="practice-subtitle">Master Data Structures & Algorithms with curated LeetCode problems</p>
+                        <div class="practice-stats">
+                            <div class="stat-badge">
+                                <span class="stat-number">300+</span>
+                                <span class="stat-label">Problems</span>
+                            </div>
+                            <div class="stat-badge">
+                                <span class="stat-number">8</span>
+                                <span class="stat-label">Categories</span>
+                            </div>
+                            <div class="stat-badge">
+                                <span class="stat-number">3</span>
+                                <span class="stat-label">Difficulty Levels</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="practice-container">
+                    <!-- Filter Section -->
+                    <div class="practice-filters">
+                        <div class="filter-group">
+                            <label>Difficulty:</label>
+                            <div class="difficulty-filters">
+                                <button class="filter-btn active" data-difficulty="all">All</button>
+                                <button class="filter-btn easy" data-difficulty="easy">Easy</button>
+                                <button class="filter-btn medium" data-difficulty="medium">Medium</button>
+                                <button class="filter-btn hard" data-difficulty="hard">Hard</button>
+                            </div>
+                        </div>
+    <div class="filter-group">
+    <label for="problem-search">Search:</label> <!-- Added label -->
+    <div class="search-box">
+        <input type="text" id="problem-search" placeholder="Search problems..." name="problem-search"> <!-- Added name -->
+        <i class="fas fa-search"></i>
+    </div>
+  </div>
+                    <!-- DSA Topics Grid -->
+                    <div class="dsa-topics-grid">
+                        <!-- Array Topic -->
+                        <div class="topic-section" data-topic="array">
+                            <div class="topic-header" onclick="toggleTopic('array')">
+                                <div class="topic-info">
+                                    <div class="topic-icon">📊</div>
+                                    <div class="topic-details">
+                                        <h2>Arrays</h2>
+                                        <p>Master array manipulation, searching, and sorting algorithms</p>
+                                        <div class="topic-stats">
+                                            <span class="problem-count">40 Problems</span>
+                                            <span class="difficulty-dist">Easy: 15 | Medium: 20 | Hard: 5</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button class="expand-btn">
+                                    <i class="fas fa-chevron-down"></i>
+                                </button>
+                            </div>
+                            <div class="problems-list hidden" id="array-problems"></div>
+                        </div>
+
+                        <!-- String Topic -->
+                        <div class="topic-section" data-topic="string">
+                            <div class="topic-header" onclick="toggleTopic('string')">
+                                <div class="topic-info">
+                                    <div class="topic-icon">🔤</div>
+                                    <div class="topic-details">
+                                        <h2>Strings</h2>
+                                        <p>String manipulation, pattern matching, and text processing</p>
+                                        <div class="topic-stats">
+                                            <span class="problem-count">35 Problems</span>
+                                            <span class="difficulty-dist">Easy: 12 | Medium: 18 | Hard: 5</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button class="expand-btn">
+                                    <i class="fas fa-chevron-down"></i>
+                                </button>
+                            </div>
+                            <div class="problems-list hidden" id="string-problems"></div>
+                        </div>
+
+                        <!-- Stack Topic -->
+                        <div class="topic-section" data-topic="stack">
+                            <div class="topic-header" onclick="toggleTopic('stack')">
+                                <div class="topic-info">
+                                    <div class="topic-icon">📚</div>
+                                    <div class="topic-details">
+                                        <h2>Stack</h2>
+                                        <p>LIFO operations, expression evaluation, and parsing</p>
+                                        <div class="topic-stats">
+                                            <span class="problem-count">30 Problems</span>
+                                            <span class="difficulty-dist">Easy: 10 | Medium: 15 | Hard: 5</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button class="expand-btn">
+                                    <i class="fas fa-chevron-down"></i>
+                                </button>
+                            </div>
+                            <div class="problems-list hidden" id="stack-problems"></div>
+                        </div>
+
+                        <!-- Queue Topic -->
+                        <div class="topic-section" data-topic="queue">
+                            <div class="topic-header" onclick="toggleTopic('queue')">
+                                <div class="topic-info">
+                                    <div class="topic-icon">🚶‍♂️</div>
+                                    <div class="topic-details">
+                                        <h2>Queue</h2>
+                                        <p>FIFO operations, BFS, and scheduling algorithms</p>
+                                        <div class="topic-stats">
+                                            <span class="problem-count">25 Problems</span>
+                                            <span class="difficulty-dist">Easy: 8 | Medium: 12 | Hard: 5</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button class="expand-btn">
+                                    <i class="fas fa-chevron-down"></i>
+                                </button>
+                            </div>
+                            <div class="problems-list hidden" id="queue-problems"></div>
+                        </div>
+
+                        <!-- Dynamic Programming Topic -->
+                        <div class="topic-section" data-topic="dynamic-programming">
+                            <div class="topic-header" onclick="toggleTopic('dynamic-programming')">
+                                <div class="topic-info">
+                                    <div class="topic-icon">🧠</div>
+                                    <div class="topic-details">
+                                        <h2>Dynamic Programming</h2>
+                                        <p>Optimization problems, memoization, and tabulation</p>
+                                        <div class="topic-stats">
+                                            <span class="problem-count">45 Problems</span>
+                                            <span class="difficulty-dist">Easy: 5 | Medium: 25 | Hard: 15</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button class="expand-btn">
+                                    <i class="fas fa-chevron-down"></i>
+                                </button>
+                            </div>
+                            <div class="problems-list hidden" id="dynamic-programming-problems"></div>
+                        </div>
+
+                        <!-- Graph Topic -->
+                        <div class="topic-section" data-topic="graph">
+                            <div class="topic-header" onclick="toggleTopic('graph')">
+                                <div class="topic-info">
+                                    <div class="topic-icon">🕸️</div>
+                                    <div class="topic-details">
+                                        <h2>Graphs</h2>
+                                        <p>Graph traversal, shortest paths, and network algorithms</p>
+                                        <div class="topic-stats">
+                                            <span class="problem-count">40 Problems</span>
+                                            <span class="difficulty-dist">Easy: 8 | Medium: 22 | Hard: 10</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button class="expand-btn">
+                                    <i class="fas fa-chevron-down"></i>
+                                </button>
+                            </div>
+                            <div class="problems-list hidden" id="graph-problems"></div>
+                        </div>
+
+                        <!-- Tree Topic -->
+                        <div class="topic-section" data-topic="tree">
+                            <div class="topic-header" onclick="toggleTopic('tree')">
+                                <div class="topic-info">
+                                    <div class="topic-icon">🌳</div>
+                                    <div class="topic-details">
+                                        <h2>Trees</h2>
+                                        <p>Binary trees, BST, tree traversals, and tree algorithms</p>
+                                        <div class="topic-stats">
+                                            <span class="problem-count">38 Problems</span>
+                                            <span class="difficulty-dist">Easy: 10 | Medium: 20 | Hard: 8</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button class="expand-btn">
+                                    <i class="fas fa-chevron-down"></i>
+                                </button>
+                            </div>
+                            <div class="problems-list hidden" id="tree-problems"></div>
+                        </div>
+
+                        <!-- Linked List Topic -->
+                        <div class="topic-section" data-topic="linked-list">
+                            <div class="topic-header" onclick="toggleTopic('linked-list')">
+                                <div class="topic-info">
+                                    <div class="topic-icon">🔗</div>
+                                    <div class="topic-details">
+                                        <h2>Linked Lists</h2>
+                                        <p>Pointer manipulation, list reversal, and cycle detection</p>
+                                        <div class="topic-stats">
+                                            <span class="problem-count">32 Problems</span>
+                                            <span class="difficulty-dist">Easy: 12 | Medium: 15 | Hard: 5</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button class="expand-btn">
+                                    <i class="fas fa-chevron-down"></i>
+                                </button>
+                            </div>
+                            <div class="problems-list hidden" id="linked-list-problems"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Enhanced Quiz Taking Interface -->
+            <div id="quiz-page" class="page-content hidden">
+                <div class="quiz-container">
+                    <!-- Enhanced Quiz Header -->
+                    <div class="quiz-header-enhanced">
+                        <div class="quiz-meta">
+                            <div class="quiz-topic-badge">
+                                <span class="topic-emoji">🟨</span>
+                                <span class="topic-name" id="quiz-topic-name">JavaScript</span>
+                                <span class="difficulty-badge difficulty-intermediate" id="quiz-difficulty">Intermediate</span>
+                            </div>
+                            <div class="quiz-stats">
+                                <div class="stat-item">
+                                    <span class="stat-label">Question</span>
+                                    <span class="stat-value"><span id="current-question">1</span>/<span id="total-questions">5</span></span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Time</span>
+                                    <span class="stat-value" id="quiz-timer">05:00</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Enhanced Progress Bar -->
+                        <div class="progress-container">
+                            <div class="progress-bar-enhanced">
+                                <div class="progress-fill-enhanced" id="quiz-progress-fill"></div>
+                            </div>
+                            <div class="progress-dots" id="progress-dots">
+                                <!-- Dots will be generated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Enhanced Quiz Content -->
+                    <div class="quiz-content-enhanced">
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number" id="question-number">Question 1</span>
+                                <div class="question-difficulty">
+                                    <span class="difficulty-indicator"></span>
+                                    <span id="question-difficulty-text">Intermediate</span>
+                                </div>
+                            </div>
+                            
+                            <div class="question-text">
+                                <p id="current-question-text">Loading question...</p>
+                            </div>
+
+                            <div class="answer-options" id="answer-options">
+                                <!-- Options will be generated dynamically -->
+                            </div>
+
+                            <div class="question-actions">
+                                <button class="quiz-btn quiz-btn-secondary" id="prev-question" disabled>
+                                    <i class="fas fa-arrow-left"></i>
+                                    Previous
+                                </button>
+                                
+                                <div class="question-info">
+                                    <span class="confidence-meter">
+                                        <span class="confidence-label">Confidence:</span>
+                                        <div class="confidence-bars">
+                                            <div class="confidence-bar"></div>
+                                            <div class="confidence-bar"></div>
+                                            <div class="confidence-bar"></div>
+                                            <div class="confidence-bar"></div>
+                                            <div class="confidence-bar"></div>
+                                        </div>
+                                    </span>
+                                </div>
+                                
+                                <button class="quiz-btn quiz-btn-primary" id="next-question" disabled>
+                                    Next
+                                    <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quiz Summary Panel -->
+                    <div class="quiz-summary-panel hidden" id="quiz-summary">
+                        <div class="summary-header">
+                            <h3>Quiz Summary</h3>
+                            <p>Review your answers before submitting</p>
+                        </div>
+                        <div class="summary-grid" id="summary-grid">
+                            <!-- Summary items will be generated dynamically -->
+                        </div>
+                        <div class="summary-actions">
+                            <button class="quiz-btn quiz-btn-secondary" id="review-answers">
+                                <i class="fas fa-eye"></i>
+                                Review Answers
+                            </button>
+                            <button class="quiz-btn quiz-btn-success" id="submit-quiz">
+                                <i class="fas fa-paper-plane"></i>
+                                Submit Quiz
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Tutor Page -->
+            <div id="tutor-page" class="page-content hidden">
+                <div class="tutor-container">
+                    <div class="tutor-header">
+                        <div class="tutor-avatar">
+                            <div class="avatar-icon">🤖</div>
+                            <div class="status-indicator"></div>
+                        </div>
+                        <div class="tutor-info">
+                            <div class="tutor-name">AI Programming Tutor</div>
+                            <div class="tutor-status">Online and ready to help</div>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-container">
+                        <div class="chat-messages" id="chat-messages">
+                            <div class="message tutor-message">
+                                <div class="message-content">
+                                    Hello! I'm your AI programming tutor. I'm here to help you with programming concepts, debug code, explain algorithms, and guide you through your learning journey. What would you like to learn today?
+                                </div>
+                                <div class="message-time">Just now</div>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-input-container">
+                            <div class="input-wrapper">
+                                <textarea id="chat-input" placeholder="Ask me anything about programming..." rows="1"></textarea>
+                                <button class="send-btn" id="btn-send-message">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </div>
+                            <div class="input-hints">
+                                <div class="hint-chip">Explain binary search</div>
+                                <div class="hint-chip">How does recursion work?</div>
+                                <div class="hint-chip">Debug my code</div>
+                                <div class="hint-chip">Time complexity</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Page -->
+            <div id="progress-page" class="page-content hidden">
+                <div class="page-header">
+                    <h1 class="page-title">Progress</h1>
+                    <p class="page-subtitle">Track your learning journey and achievements.</p>
+                </div>
+                <div id="progress-content">
+                    <p>Progress tracking coming soon!</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Enhanced Auth Modal -->
+    <div class="modal-overlay" id="auth-modal">
+        <div class="auth-modal-container">
+            <!-- Close Button -->
+            <button class="modal-close" id="btn-close-modal">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <!-- Auth Toggle -->
+            <div class="auth-toggle">
+                <button class="auth-tab active" id="login-tab">Sign In</button>
+                <button class="auth-tab" id="register-tab">Sign Up</button>
+            </div>
+
+            <!-- Login Form -->
+            <div class="auth-form-wrapper" id="login-form-container">
+                <div class="auth-header">
+                    <div class="auth-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h2 class="auth-title">Welcome Back!</h2>
+                    <p class="auth-subtitle">Continue your learning journey</p>
+                </div>
+
+                <form id="login-form" class="modern-auth-form">
+                   <div class="input-group">
+    <div class="input-wrapper">
+        <i class="input-icon fas fa-envelope"></i>
+        <input type="email" id="login-email" class="auth-input" placeholder="Email address" required name="email"> <!-- Added name -->
+        <label for="login-email" class="input-label">Email</label> <!-- Added for attribute -->
+    </div>
+</div>
+
+                    <div class="input-group">
+                        <div class="input-wrapper">
+                            <i class="input-icon fas fa-lock"></i>
+                            <input type="password" id="login-password" class="auth-input" placeholder="Password" required>
+                            <label class="input-label">Password</label>
+                            <button type="button" class="password-toggle" onclick="togglePassword('login-password')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-extras">
+                        <label class="checkbox-wrapper">
+                            <input type="checkbox" class="auth-checkbox">
+                            <span class="checkmark"></span>
+                            Remember me
+                        </label>
+                        <a href="#" class="forgot-password">Forgot Password?</a>
+                    </div>
+
+                    <button type="submit" class="auth-submit-btn">
+                        <span class="btn-text">Sign In</span>
+                        <div class="btn-loader hidden">
+                            <div class="loader-spinner"></div>
+                        </div>
+                    </button>
+                </form>
+
+                <div class="auth-divider">
+                    <span>or continue with</span>
+                </div>
+
+                <div class="social-auth">
+                    <button class="social-btn google-btn">
+                        <i class="fab fa-google"></i>
+                        Google
+                    </button>
+                    <button class="social-btn github-btn">
+                        <i class="fab fa-github"></i>
+                        GitHub
+                    </button>
+                </div>
+            </div>
+
+            <!-- Register Form -->
+            <div class="auth-form-wrapper hidden" id="register-form-container">
+                <div class="auth-header">
+                    <div class="auth-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h2 class="auth-title">Join EduLearn</h2>
+                    <p class="auth-subtitle">Start your coding journey today</p>
+                </div>
+
+                <form id="register-form" class="modern-auth-form">
+                    <div class="input-group">
+                        <div class="input-wrapper">
+                            <i class="input-icon fas fa-user"></i>
+                            <input type="text" id="register-name" class="auth-input" placeholder="Full name" required>
+                            <label class="input-label">Full Name</label>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <div class="input-wrapper">
+                            <i class="input-icon fas fa-envelope"></i>
+                            <input type="email" id="register-email" class="auth-input" placeholder="Email address" required>
+                            <label class="input-label">Email</label>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <div class="input-wrapper">
+                            <i class="input-icon fas fa-lock"></i>
+                            <input type="password" id="register-password" class="auth-input" placeholder="Password" required>
+                            <label class="input-label">Password</label>
+                            <button type="button" class="password-toggle" onclick="togglePassword('register-password')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="password-strength">
+                            <div class="strength-bar">
+                                <div class="strength-fill"></div>
+                            </div>
+                            <span class="strength-text">Password strength</span>
+                        </div>
+                    </div>
+
+                    <div class="form-extras">
+                        <label class="checkbox-wrapper">
+                            <input type="checkbox" class="auth-checkbox" required>
+                            <span class="checkmark"></span>
+                            I agree to the <a href="#">Terms & Conditions</a>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="auth-submit-btn">
+                        <span class="btn-text">Create Account</span>
+                        <div class="btn-loader hidden">
+                            <div class="loader-spinner"></div>
+                        </div>
+                    </button>
+                </form>
+
+                <div class="auth-divider">
+                    <span>or continue with</span>
+                </div>
+
+                <div class="social-auth">
+                    <button class="social-btn google-btn">
+                        <i class="fab fa-google"></i>
+                        Google
+                    </button>
+                    <button class="social-btn github-btn">
+                        <i class="fab fa-github"></i>
+                        GitHub
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LeetCode Solver Modal -->
+    <div class="modal-overlay" id="leetcode-solver-modal">
+        <div class="leetcode-solver-container">
+            <div class="solver-header">
+                <div class="problem-info">
+                    <h3 id="problem-title">Loading...</h3>
+                    <span class="difficulty-badge easy" id="problem-difficulty">Easy</span>
+                </div>
+                <div class="solver-actions">
+                    <button class="solver-btn" onclick="openLeetCodeDirect()">
+                        <i class="fas fa-external-link-alt"></i>
+                        Open in LeetCode
+                    </button>
+                    <button class="solver-btn close-solver" onclick="closeLeetCodeSolver()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="solver-content">
+                <div class="problem-section">
+                    <div class="problem-description" id="problem-description">
+                        <!-- Problem description will be loaded here -->
+                    </div>
+                </div>
+                
+                <div class="code-section">
+                   <div class="editor-header">
+    <label for="language-selector" class="sr-only">Select Language:</label> <!-- Added label -->
+    <select id="language-selector" class="language-select" name="language"> <!-- Added name -->
+        <option value="javascript">JavaScript</option>
+        <option value="python3">Python</option>
+        <option value="java">Java</option>
+        <option value="cpp">C++</option>
+        <option value="csharp">C#</option>
+                        </select>
+                        <button class="run-code-btn" onclick="runCode()">
+                            <i class="fas fa-play"></i>
+                            Run Code
+                        </button>
+                        <button class="submit-code-btn" onclick="submitToLeetCode()">
+                            <i class="fas fa-paper-plane"></i>
+                            Submit to LeetCode
+                        </button>
+                    </div>
+                    <div id="code-editor" class="code-editor">
+                        <!-- Code editor will be initialized here -->
+                    </div>
+                    
+                    <div class="test-results" id="test-results">
+                        <!-- Test results will appear here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quiz Results Modal -->
+    <div class="modal-overlay" id="quiz-results-modal">
+        <div class="modal-container quiz-results-container">
+            <div class="results-header">
+                <div class="results-score">
+                    <div class="score-circle">
+                        <span class="score-percentage">80%</span>
+                        <span class="score-label">Score</span>
+                    </div>
+                </div>
+                <div class="results-meta">
+                    <h2>Quiz Completed!</h2>
+                    <p class="results-subtitle">JavaScript - Intermediate Level</p>
+                    <div class="results-stats">
+                        <div class="stat">
+                            <span class="stat-number">4</span>
+                            <span class="stat-label">Correct</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">1</span>
+                            <span class="stat-label">Incorrect</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">3:45</span>
+                            <span class="stat-label">Time</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="results-actions">
+                <button class="quiz-btn quiz-btn-secondary" id="view-detailed-results">
+                    <i class="fas fa-list"></i>
+                    View Details
+                </button>
+                <button class="quiz-btn quiz-btn-primary" id="retake-quiz">
+                    <i class="fas fa-redo"></i>
+                    Retake Quiz
+                </button>
+                <button class="quiz-btn quiz-btn-success" id="continue-learning">
+                    <i class="fas fa-graduation-cap"></i>
+                    Continue Learning
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Error Fallback -->
+    <div id="error-fallback" class="error-fallback hidden">
+        <div class="error-content">
+            <h2>Something went wrong</h2>
+            <p>Failed to initialize EduLearn Platform. Please refresh the page.</p>
+            <button onclick="location.reload()" class="error-retry-btn">Refresh Page</button>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    
+</body>
+</html>
